@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kun Niu · iOS Developer</title>
-<meta name="description" content="Kun Niu, iOS developer (Swift, SwiftUI). Native apps with clean architecture, automated tests, and on-device ML.">
+<meta name="description" content="Kun Niu, iOS developer specializing in Swift and SwiftUI, with professional experience in fintech, agricultural technology, and cross-platform mobile development.">
 <meta property="og:title" content="Kun Niu · iOS Developer">
-<meta property="og:description" content="Native iOS apps with clean architecture, automated tests, and on-device ML.">
+<meta property="og:description" content="iOS and cross-platform mobile development, fintech applications, and on-device machine learning.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a66e4'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='-apple-system,Helvetica,Arial' font-weight='700'>KN</text></svg>">
 <style>
@@ -152,8 +152,46 @@
   .contact { text-align: center; padding: 72px 0; }
   .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 24px; }
   .contact .actions { justify-content: center; }
+  section { scroll-margin-top: 70px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  details { margin: 8px 0 16px; }
+  details summary { cursor: pointer; font-weight: 600; color: var(--accent); font-size: 15px; }
+  details p { margin-top: 12px; }
+  .muted-note { color: var(--muted); font-size: 14px !important; }
+  .arch { overflow-wrap: anywhere; }
+  .shot[hidden], .shots[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (max-width: 420px) { .wrap { padding: 0 16px; } .feature { padding: 18px; } .hero { padding: 60px 0 42px; } nav ul { gap: 10px; font-size: 13px; } .stats { grid-template-columns: 1fr; } }
   footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+  /* Expandable technical case studies: summaries stay visible to recruiters. */
+  .case-study { grid-column: 1 / -1; padding: 30px; }
+  .case-study .role { margin-bottom: 16px; }
+  .case-label { margin: 0 0 8px; color: var(--accent); font-size: 13px; font-weight: 650; letter-spacing: .045em; text-transform: uppercase; }
+  .case-details { margin: 16px 0 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  .case-details > summary { padding: 14px 17px; font-size: 16px; }
+  .case-details[open] > summary { border-bottom: 1px solid var(--line); }
+  .case-body { padding: 4px 18px 18px; }
+  .case-body h4 { color: var(--text); text-transform: none; letter-spacing: 0; font-size: 16px; margin: 21px 0 8px; }
+  .case-body p, .case-body li { font-size: 15px; color: var(--muted); line-height: 1.65; }
+  .case-body p { margin: 0 0 10px; }
+  .case-body ul, .case-body ol { margin: 8px 0 14px; padding-left: 22px; }
+  .case-body li + li { margin-top: 7px; }
+  .case-body code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; overflow-wrap: anywhere; }
+  .case-body strong { color: var(--text); }
+  .case-body .arch { margin: 12px 0; }
+  .case-body .arch .node { background: var(--surface); }
+  @media (max-width: 600px) { .case-study { padding: 19px; } .case-body { padding: 2px 12px 13px; } .case-details > summary { padding: 12px; } }
 </style>
+<script>
+  // Missing screenshots should not leave broken-image icons or empty galleries.
+  function hideMissingShot(image) {
+    const shot = image.closest('.shot');
+    const gallery = image.closest('.shots');
+    if (!shot || !gallery) return;
+    shot.hidden = true;
+    if (!gallery.querySelector('.shot:not([hidden])')) gallery.hidden = true;
+  }
+</script>
 </head>
 <body>
 
@@ -161,8 +199,8 @@
   <div class="wrap">
     <a class="brand" href="#top">Kun Niu</a>
     <ul>
-      <li><a href="#project">Project</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#project">Projects</a></li>
       <li class="hide-sm"><a href="#about">About</a></li>
       <li><a href="resume.pdf">Resume</a></li>
     </ul>
@@ -175,7 +213,7 @@
     <div class="wrap">
       <p class="eyebrow">iOS Developer · Swift / SwiftUI</p>
       <h1>Kun Niu</h1>
-      <p class="lede">I build native iOS apps with <strong>clean architecture</strong>, <strong>automated tests</strong>, and <strong>on-device ML</strong>. Two-plus years shipping mobile apps in fintech and agricultural technology, often as the sole iOS developer on the team.</p>
+      <p class="lede">I am an iOS developer with <strong>nearly three years of mobile development experience</strong>, including commercial application development and six months of corporate iOS training. I build native and cross-platform mobile apps in fintech and agricultural technology, with experience taking ownership of iOS development from design through delivery.</p>
       <div class="actions">
         <a class="btn primary" href="resume.pdf">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
@@ -197,23 +235,125 @@
       <div class="meta">
         <span>Toronto area (Newmarket, ON)</span>
         <span>Open to onsite, hybrid, or remote</span>
-        <span>Eligible for US TN status</span>
         <span>English · Mandarin</span>
       </div>
     </div>
   </header>
 
+  <!-- PROFESSIONAL WORK -->
+  <section id="work">
+    <div class="wrap">
+      <h2>Professional work</h2>
+      <p class="section-sub">Selected commercial projects and my individual contributions.</p>
+
+      <div class="cards">
+        <article class="card case-study" id="ayodana">
+          <p class="case-label">Featured professional case study</p>
+          <h3>AYODana loan app</h3>
+          <p class="role">Freelance iOS Developer · Fintech · Aug–Dec 2024</p>
+          <p>As the sole iOS developer, I developed a bilingual English/Indonesian loan application from provided designs through client handoff. My scope included native UI, application architecture, backend integration, session management, and identity verification.</p>
+          <div class="highlights">
+            <div class="hl"><strong>Financial application workflows</strong><p>SMS authentication, loan offers, four-step identity verification, order history and account management.</p></div>
+            <div class="hl"><strong>Reusable application infrastructure</strong><p>SwiftUI and MVVM, a generic Alamofire API layer, Keychain storage, connectivity monitoring, and shared UI components.</p></div>
+            <div class="hl"><strong>Native and web interoperability</strong><p>Centralized URL routing and a WKWebView bridge for web-driven navigation and native actions.</p></div>
+            <div class="hl"><strong>Client-side risk signals</strong><p>Device-risk indicators reported to the backend for fraud scoring, along with application-step timing.</p></div>
+          </div>
+          <details class="case-details">
+            <summary>Technical case study: architecture, workflows and implementation</summary>
+            <div class="case-body">
+              <h4>Application architecture</h4>
+              <p>The SwiftUI application uses MVVM, with dedicated views and view models for the verification steps, feature folders for authentication, home and order history, and shared services for networking, storage and routing.</p>
+              <div class="arch" aria-label="Simplified AYODana architecture">
+                <div class="node">SwiftUI views<small>Login · verification · loans</small></div><span class="arrow" aria-hidden="true">→</span>
+                <div class="node">MVVM view models<small>State · workflow logic</small></div><span class="arrow" aria-hidden="true">→</span>
+                <div class="node">Shared services<small>REST API · Keychain · router</small></div>
+              </div>
+              <h4>Authentication and account management</h4>
+              <p>The login flow requests an SMS verification code, submits the phone number and code, and stores the session returned by the backend in Keychain. Logout and account deletion use backend API calls and clear local session state. A voice-code fallback was also implemented.</p>
+              <h4>Identity verification and document upload</h4>
+              <ol>
+                <li><strong>ID document:</strong> resize and compress an ID photo for multipart upload, then present the server-returned information for review.</li>
+                <li><strong>Personal information:</strong> collect profile details using dedicated views and view models, including a three-level address selector.</li>
+                <li><strong>Emergency contacts:</strong> collect contact details and relationship information.</li>
+                <li><strong>Banking information:</strong> collect bank and account details using a bank-selection interface.</li>
+              </ol>
+              <p>The image is resized using UIGraphicsImageRenderer to a longest side of 1080 pixels and encoded as JPEG at quality 0.7 for multipart upload. The server returns parsed ID details for the user to review.</p>
+              <h4>Networking and connectivity</h4>
+              <p>A shared Alamofire service exposed a generic <code>request&lt;T: Decodable&gt;</code> interface, allowing different response models to reuse JSON decoding and error handling. The service implemented retry handling and multipart form-data uploads. <code>NWPathMonitor</code> observed network path changes and published connectivity state for the SwiftUI interface.</p>
+              <h4>Centralized navigation and WebView integration</h4>
+              <p>An observable router parsed URL paths and query parameters using <code>URLComponents</code>, mapped routes to native views, and was shared through the SwiftUI environment. The <code>WKWebView</code> integration used <code>UIViewRepresentable</code> and a <code>WKScriptMessageHandler</code> coordinator to translate named JavaScript messages into native actions, including navigation, external links and phone actions. Message handlers were removed during view teardown to avoid retaining the coordinator unnecessarily.</p>
+              <h4>Session storage, analytics and risk reporting</h4>
+              <p>The Keychain wrapper supported saving, reading and deleting session data through the Security framework. Workflow analytics tracked application-step timing. Jailbreak, VPN and proxy flags were reported to the backend for fraud scoring without blocking the user. Advertising identifier access was conditional on App Tracking Transparency permission.</p>
+              <h4>Reusable interfaces and delivery</h4>
+              <p>Reusable interfaces included shared alerts, global toasts, selection overlays, pull-to-refresh interactions and a swipeable home banner with page indicators. As the only iOS developer on the project, I was responsible for implementation decisions and delivery of the iOS source code to the client.</p>
+            </div>
+          </details>
+          <p class="muted-note">Commercial freelance project. The case study describes the iOS implementation at a high level; proprietary source code and client data are not published.</p>
+          <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>MVVM</li><li>REST APIs</li><li>Alamofire</li><li>Keychain</li><li>WKWebView</li><li>Network framework</li></ul>
+        </article>
+
+        <article class="card">
+          <h3>Crop Yield – Canada</h3>
+          <p class="role">Mobile App Developer · Super GeoAI Technology · AgTech</p>
+          <p>Developed the native SwiftUI prototype of a crop-assessment application for crop adjusters, including camera capture, file management, and on-device object detection.</p>
+          <p><strong>On-device ML.</strong> Resized camera images for TensorFlow Lite inference and transformed the detection coordinates back to the original photo for interactive, zoomable visualization.</p>
+          <p><strong>Cross-platform development.</strong> When the team moved to Flutter for the published app, integrated TensorFlow Lite, pinned a compatible plugin locally, and implemented camera, file management, and detection labels.</p>
+          <ul class="tags"><li>SwiftUI</li><li>TensorFlow Lite</li><li>Flutter</li><li>Camera</li></ul>
+          <div class="card-links"><a href="https://apps.apple.com/ca/app/crop-yield-canada/id6670772394">View on the App Store →</a></div>
+        </article>
+
+        <article class="card">
+          <h3>LLD Map</h3>
+          <p class="role">Mobile App Developer · Super GeoAI Technology · AgTech</p>
+          <p>Contributed to a published App Store application that locates Canadian land parcels using Legal Land Description and visualizes parcel boundaries on a map.</p>
+          <p><strong>My contributions.</strong> Developed the iOS user interface, camera features, and file management. Managed native iOS third-party dependencies through Swift Package Manager.</p>
+          <ul class="tags"><li>iOS</li><li>Maps</li><li>Camera</li><li>Files</li></ul>
+          <div class="card-links"><a href="https://apps.apple.com/ca/app/lld-map/id6751473591">View on the App Store →</a></div>
+        </article>
+
+        <article class="card">
+          <h3>LiDAR grain-bin scanner</h3>
+          <p class="role">Android · Super GeoAI Technology</p>
+          <p>Developed Android features for visualizing and managing LiDAR scans of grain bins.</p>
+          <p><strong>3D visualization.</strong> Built an OpenGL ES 2.0 point-cloud viewer with custom shaders, touch rotation, pinch-to-zoom, and live scan previews.</p>
+          <p><strong>Device communication and UI.</strong> Implemented MQTT scan controls and Jetpack Compose screens to organize scans by field and bin.</p>
+          <ul class="tags"><li>Kotlin</li><li>OpenGL ES</li><li>Jetpack Compose</li><li>MQTT</li></ul>
+        </article>
+      </div>
+
+      <h4 style="margin-top:44px">Experience</h4>
+      <ul class="timeline">
+        <li>
+          <div class="when">Sep 2023 to Dec 2025<br><small>Two employment terms</small></div>
+          <div class="what"><b>Mobile App Developer</b><span>Super GeoAI Technology Inc. · Saskatoon, SK<br>Sep 2023–Jun 2024; Feb–Dec 2025</span></div>
+        </li>
+        <li>
+          <div class="when">Aug 2024 to Dec 2024</div>
+          <div class="what"><b>Freelance iOS Developer</b><span>AYODana fintech project · Remote</span></div>
+        </li>
+        <li>
+          <div class="when">Oct 2022 to Mar 2023</div>
+          <div class="what"><b>iOS Developer Trainee</b><span>Enhance IT · Atlanta, GA · Full-time corporate training during employment</span></div>
+        </li>
+        <li>
+          <div class="when">2017 to 2021</div>
+          <div class="what"><b>B.Sc. in Computer Science</b><span>University of Saskatchewan</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <!-- FEATURED PROJECT -->
   <section id="project">
     <div class="wrap">
-      <h2>Featured project</h2>
-      <p class="section-sub">A personal app built the way I'd build production code: tested, profiled, and running CI on every push.</p>
+      <h2>Personal project</h2>
+      <p class="section-sub">An independent, AI-assisted project exploring modern Swift development, on-device intelligence, and automated testing.</p>
 
       <article class="feature">
         <div class="feature-head">
           <div>
             <h3>Receipt Scanner</h3>
-            <p class="role" style="color:var(--muted);margin:0">iOS app · 2026</p>
+            <p class="role" style="color:var(--muted);margin:0">Personal iOS app · 2026</p>
           </div>
           <div class="links">
             <a href="https://github.com/niukun000/ReceiptScanner-iOS">Source code →</a>
@@ -226,9 +366,9 @@
              For a screen recording, replace an <img> with:
              <video src="images/receipt-demo.mp4" autoplay muted loop playsinline></video> -->
         <div class="shots">
-          <div class="shot"><img src="images/receipt-scan.png" alt="Scanning a receipt" onerror="this.replaceWith('Screenshot: scanning')"></div>
-          <div class="shot"><img src="images/receipt-detail.png" alt="Parsed receipt detail" onerror="this.replaceWith('Screenshot: receipt detail')"></div>
-          <div class="shot"><img src="images/receipt-summary.png" alt="Spending summary chart" onerror="this.replaceWith('Screenshot: spending chart')"></div>
+          <div class="shot"><img src="images/receipt-scan.png" alt="Scanning a receipt" loading="lazy" onerror="hideMissingShot(this)"></div>
+          <div class="shot"><img src="images/receipt-detail.png" alt="Parsed receipt detail" loading="lazy" onerror="hideMissingShot(this)"></div>
+          <div class="shot"><img src="images/receipt-summary.png" alt="Spending summary chart" loading="lazy" onerror="hideMissingShot(this)"></div>
         </div>
 
         <h4>Architecture</h4>
@@ -241,36 +381,65 @@
           <span class="arrow">→</span>
           <div class="node"><code>actor Scanner</code><small>Vision OCR + parser</small></div>
           <span class="arrow">→</span>
-          <div class="node"><code>SwiftData</code><small>persistence</small></div>
+          <div class="node"><code>Parsed receipt</code><small>Review · save with SwiftData</small></div>
         </div>
 
         <h4>What's interesting</h4>
         <div class="highlights">
           <div class="hl">
-            <strong>Tilted receipts still parse</strong>
-            <p>OCR text is grouped into rows by position and angle, so a crooked photo doesn't scramble item names and prices.</p>
+            <strong>Tilt-aware receipt parsing</strong>
+            <p>OCR text is grouped into rows by position and angle to improve parsing of tilted receipt images.</p>
           </div>
           <div class="hl">
             <strong>On-device AI, with a safety check</strong>
             <p>When items don't add up to the printed subtotal, Apple's on-device Foundation Models suggests moving misplaced prices between lines. A fix is kept only if the re-parsed receipt balances; otherwise the user reviews it.</p>
           </div>
           <div class="hl">
-            <strong>Concurrency done properly</strong>
+            <strong>Actor-based concurrency and responsive UI</strong>
             <p>Scanning runs in a Swift actor behind a Sendable protocol, and the UI state lives in a @MainActor @Observable view model.</p>
           </div>
           <div class="hl">
             <strong>Testable by design</strong>
-            <p>Dependencies are injected through protocols, so tests swap in fakes. Parser tests run against real receipt scans.</p>
+            <p>Dependencies are injected through protocols, so tests swap in fakes. The project includes tests for parsing and view-model behavior.</p>
           </div>
         </div>
 
+        <details class="case-details">
+          <summary>Technical case study: OCR, Swift Concurrency, AI validation and testing</summary>
+          <div class="case-body">
+            <h4>Processing pipeline</h4>
+            <ol>
+              <li><strong>Input:</strong> capture a receipt with the camera, select a photo through PhotosUI, or render PDF pages with PDFKit. The view model starts the appropriate scan workflow.</li>
+              <li><strong>OCR:</strong> a scanner actor runs Vision's <code>VNRecognizeTextRequest</code> with accurate recognition and language correction.</li>
+              <li><strong>Geometry:</strong> normalize the positions of recognized text boxes to compensate for tilt, and group text into ordered rows.</li>
+              <li><strong>Parsing:</strong> extract the merchant, date, line items, subtotal, tax and total using pattern matching and date detection.</li>
+              <li><strong>Validation and repair:</strong> compare parsed line items with the printed subtotal, attempt a constrained AI-assisted repair when needed, and retain manual editing as a fallback.</li>
+              <li><strong>Persistence:</strong> store receipts and their items with SwiftData and visualize spending using Swift Charts.</li>
+            </ol>
+            <h4>Concurrency and cancellation</h4>
+            <p>The view model is <code>@MainActor @Observable</code>, keeping UI state isolated to the main actor. OCR is separated into a <code>ReceiptScanner</code> actor behind a <code>Sendable</code> scanning protocol. The view model starts a detached task for scanning to keep OCR from blocking the UI.</p>
+            <p>Vision's callback interface is bridged to async/await with <code>withCheckedThrowingContinuation</code>. A lock-protected resume-once guard prevents accidental double resumption when both callback and thrown-error paths report failure. A task cancellation handler forwards cancellation to the Vision request, including when cancellation arrives before the request is available. A generation counter also rejects stale results after a new scan or reset.</p>
+            <h4>Geometry-aware row grouping</h4>
+            <p>Recognized text boxes include position and orientation information. The grouping algorithm estimates the average baseline angle, rotates text-center coordinates into a common reference frame, and sorts text vertically. Row membership is determined using the median text-box height and a bounded row-height threshold. Each row is then sorted from left to right, helping recover the reading order on tilted receipts.</p>
+            <h4>Constrained on-device AI repair</h4>
+            <p>Apple Foundation Models is used as a limited repair step, not as the source of receipt prices. The model returns structured suggestions identifying which existing price should move between OCR lines. The deterministic parser applies those suggestions to the original rows and re-parses the receipt. A proposed result is accepted only when the re-parsed receipt balances; otherwise the user can correct the items manually. The repair is attempted at most once.</p>
+            <h4>Persistence and spending visualization</h4>
+            <p>SwiftData models represent receipts and scanned items, with a cascade-delete relationship and explicit item ordering. History and spending-summary views use stored receipt data; Swift Charts provides spending visualization.</p>
+            <h4>Testing and continuous integration</h4>
+            <p>The project uses dependency injection through scanning and repair protocols. Fake scanner implementations simulate success, failure and controlled asynchronous completion, making cancellation and stale-result behavior testable without relying on arbitrary sleep delays. Unit tests cover parsing and view-model behavior; UI tests use an in-memory data store and seeded receipts for repeatable flows.</p>
+            <p>GitHub Actions is configured to run simulator tests with <code>xcodebuild test</code>. Claude Code supported implementation and generated much of the test code. </p>
+            <h4>Performance considerations</h4>
+            <p>Profiling with Instruments identified repeated initialization of regular expressions and date detectors during parsing. The project caches these utilities as static values to avoid repeated construction. This reduces avoidable work during repeated parsing.</p>
+          </div>
+        </details>
+
         <h4>Quality</h4>
         <div class="stats">
-          <div class="stat"><b>34</b><span>XCTest unit tests</span></div>
-          <div class="stat"><b>CI</b><span>GitHub Actions on every push and PR</span></div>
-          <div class="stat"><b>31 ms → ~0</b><span>date extraction after profiling</span></div>
+          <div class="stat"><b>XCTest</b><span>Unit and UI testing</span></div>
+          <div class="stat"><b>CI</b><span>GitHub Actions simulator tests</span></div>
+          <div class="stat"><b>Profiling</b><span>Cached parsing utilities</span></div>
         </div>
-        <p style="color:var(--muted);font-size:15px;margin:16px 0 0">XCUITest flows cover scanning, history, detail, delete, and spending summaries using seeded test data, plus a contrast accessibility audit. Instruments Time Profiler showed the date detector and regexes were rebuilt on every call; caching them cut date extraction from 31 ms to below the profiler's threshold, so the whole parser now costs less than that one lookup did.</p>
+        <p style="color:var(--muted);font-size:15px;margin:16px 0 0">The project incorporates AI-assisted unit and UI tests, seeded test data, and GitHub Actions CI. The parser caches regular expressions and date detectors to avoid repeated initialization. Claude Code supported development and test generation.</p>
 
         <ul class="tags">
           <li>SwiftUI</li><li>Swift Concurrency</li><li>Vision</li><li>SwiftData</li><li>Swift Charts</li><li>Foundation Models</li><li>XCTest</li><li>XCUITest</li><li>GitHub Actions</li><li>Instruments</li>
@@ -279,77 +448,13 @@
     </div>
   </section>
 
-  <!-- PROFESSIONAL WORK -->
-  <section id="work">
-    <div class="wrap">
-      <h2>Professional work</h2>
-      <p class="section-sub">Apps I built for clients and employers.</p>
-
-      <div class="cards">
-        <article class="card">
-          <h3>AYODana loan app</h3>
-          <p class="role">iOS Developer (Contract) · Qiancheng Tech · Fintech</p>
-          <p>Sole iOS developer on a bilingual English/Indonesian SwiftUI loan app, built from provided designs through client handoff.</p>
-          <p>Built SMS-code login, identity verification with ID photo upload, loan offers, and order history. Stored sessions in Keychain, wrote a generic Alamofire networking layer, added a WKWebView JavaScript-to-native bridge, and implemented jailbreak/VPN/proxy risk checks.</p>
-          <ul class="tags"><li>SwiftUI</li><li>MVVM</li><li>Keychain</li><li>WKWebView</li><li>Alamofire</li></ul>
-        </article>
-
-        <article class="card">
-          <h3>Crop Yield – Canada</h3>
-          <p class="role">Mobile App Developer · Super GeoAI Technology · AgTech</p>
-          <p>Built the native SwiftUI prototype of this crop-assessment app for crop adjusters: camera workflow, file management, and on-device TensorFlow Lite object detection, with bounding boxes mapped back onto the original photo in a pinch-to-zoom view.</p>
-          <p>When the team moved to Flutter for the published app, integrated TensorFlow Lite and built the camera, files, and detection labels.</p>
-          <ul class="tags"><li>SwiftUI</li><li>TensorFlow Lite</li><li>Flutter</li><li>Camera</li></ul>
-          <!-- Add the real App Store link here -->
-          <div class="card-links"><a href="#">App Store →</a></div>
-        </article>
-
-        <article class="card">
-          <h3>LLD Map</h3>
-          <p class="role">Mobile App Developer · Super GeoAI Technology · AgTech</p>
-          <p>Built the user interface, camera, and file management for an App Store app that finds Canadian land parcels by Legal Land Description and draws their boundaries on the map.</p>
-          <ul class="tags"><li>iOS</li><li>Maps</li><li>Camera</li><li>Files</li></ul>
-          <!-- Add the real App Store link here -->
-          <div class="card-links"><a href="#">App Store →</a></div>
-        </article>
-
-        <article class="card">
-          <h3>LiDAR grain-bin scanner</h3>
-          <p class="role">Android · Super GeoAI Technology</p>
-          <p>Built an OpenGL ES 2.0 point-cloud viewer with custom shaders, touch rotation and pinch-to-zoom, plus MQTT scan controls and Jetpack Compose screens to organize scans by field and bin.</p>
-          <ul class="tags"><li>Kotlin</li><li>OpenGL ES</li><li>Jetpack Compose</li><li>MQTT</li></ul>
-        </article>
-      </div>
-
-      <h4 style="margin-top:44px">Experience</h4>
-      <ul class="timeline">
-        <li>
-          <div class="when">Feb 2025 to Dec 2025<br>Sep 2023 to Jun 2024</div>
-          <div class="what"><b>Mobile App Developer</b><span>Super GeoAI Technology Inc. · Saskatoon, SK</span></div>
-        </li>
-        <li>
-          <div class="when">Aug 2024 to Dec 2024</div>
-          <div class="what"><b>iOS Developer (Contract)</b><span>Qiancheng Tech, AYODana fintech project · Remote</span></div>
-        </li>
-        <li>
-          <div class="when">Oct 2022 to Mar 2023</div>
-          <div class="what"><b>iOS Development Training Program</b><span>Enhance IT · Atlanta, GA</span></div>
-        </li>
-        <li>
-          <div class="when">2017 to 2021</div>
-          <div class="what"><b>B.Sc. in Computer Science</b><span>University of Saskatchewan</span></div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
   <!-- ABOUT -->
   <section id="about">
     <div class="wrap about">
       <div>
         <h2>About</h2>
-        <p>I'm an iOS developer in the Toronto area. I like owning an app end to end: turning designs into SwiftUI, structuring code so it's easy to test, and digging into Instruments when something feels slow.</p>
-        <p>Much of my work has been as the only iOS developer on a team, which taught me to make sensible architecture calls on my own and leave code that the next person can pick up. I'm fluent in English and a native Mandarin speaker.</p>
+        <p>I am an iOS developer based in the Toronto area. My professional experience includes delivering a fintech loan app, contributing to published mobile applications, and developing on-device ML and 3D visualization features. I enjoy turning product requirements into maintainable mobile applications.</p>
+        <p>Working as the sole iOS developer on projects has given me experience making architectural decisions and taking responsibility for implementation and delivery. I also have hands-on experience with Flutter and native Android development using Kotlin. Outside of software development, I have a personal interest in investing, trading, and financial markets.</p>
       </div>
       <dl class="skills">
         <dt>iOS</dt>
@@ -358,7 +463,9 @@
         <dd>MVVM, protocol-oriented design with dependency injection, XCTest, XCUITest, Swift Package Manager, GitHub Actions, Instruments</dd>
         <dt>Networking &amp; security</dt>
         <dd>REST APIs, Alamofire, Keychain, Network framework, App Tracking Transparency, device-risk checks</dd>
-        <dt>Also</dt>
+        <dt>AI-assisted development</dt>
+        <dd>Claude Code, ChatGPT</dd>
+        <dt>Cross-platform &amp; additional skills</dt>
         <dd>Flutter / Dart, Kotlin (Android), TensorFlow Lite, Python, SQL, Git, Agile/Scrum</dd>
       </dl>
     </div>
@@ -368,7 +475,7 @@
   <section class="contact">
     <div class="wrap">
       <h2>Let's talk</h2>
-      <p>I'm looking for iOS roles where testing and craft matter. The fastest way to reach me is email.</p>
+      <p>I am open to iOS and other mobile development opportunities, including native and cross-platform roles. Contact me to discuss how I can contribute to your team.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:kun000.niu@gmail.com">kun000.niu@gmail.com</a>
         <a class="btn" href="resume.pdf">Download resume</a>
@@ -380,6 +487,9 @@
 <footer>
   <div class="wrap">© <span id="y">2026</span> Kun Niu</div>
 </footer>
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+<script>
+  const year = document.getElementById('y');
+  if (year) year.textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
