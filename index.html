@@ -247,46 +247,111 @@
       <p class="section-sub">Selected commercial projects and my individual contributions.</p>
 
       <div class="cards">
-        <article class="card">
+        <article class="card" id="ggx">
           <h3>Grain Grading (GGX)</h3>
           <p class="role">Mobile App Developer · Super GeoAI Technology · AgTech</p>
-          <p>Developed the original native SwiftUI application for image-based grain analysis and contributed to its migration to Flutter to support older iOS versions.</p>
-          <p><strong>Machine learning and image processing.</strong> Integrated on-device TensorFlow Lite inference, image preprocessing and resizing, bounding-box coordinate transformations, and interactive zoomable image visualization for seed counting and grain classification.</p>
-          <p><strong>Application development.</strong> Implemented camera capture, crop type selection, thousand-kernel weight (TKW) and seeding rate calculators, and file and folder management. Addressed Flutter dependency compatibility.</p>
-          <p><strong>Codebase reuse.</strong> The application became the foundation for Crop Yield – Canada.</p>
-          <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>Flutter</li><li>Dart</li><li>TensorFlow Lite</li><li>Image Processing</li></ul>
+          <p>Developed the original native SwiftUI grain-analysis application using MVVM and independently rewrote it in Flutter to support older iOS versions.</p>
+          <p><strong>Machine learning and image processing.</strong> Integrated downloadable TensorFlow Lite models for offline inference, image preprocessing, bounding-box coordinate transformations, and interactive detection visualization.</p>
+          <p><strong>Application development.</strong> Implemented seed counting, grain classification integration, crop selection, agricultural calculators, and local file management. The codebase became the foundation for Crop Yield – Canada.</p>
+          <details class="case-details">
+            <summary>Technical case study</summary>
+            <div class="case-body">
+              <h4>Native architecture and platform migration</h4>
+              <p>Developed the original application in SwiftUI using MVVM, then independently rewrote the application in Flutter to accommodate older iOS versions. The native version used Core Data for local persistence, while the Flutter version used file-system-based storage. Addressed third-party dependency compatibility during the migration.</p>
+              <h4>Downloadable models and offline inference</h4>
+              <p>Integrated TensorFlow Lite models that users could download when connectivity was available and load dynamically in the application. On-device inference supported grain analysis in agricultural environments with limited or unavailable network connectivity.</p>
+              <div class="arch" aria-label="Conceptual offline model inference workflow">
+                <div class="node">Download model<small>When connected</small></div><span class="arrow" aria-hidden="true">→</span>
+                <div class="node">Local inference<small>Dynamic model loading</small></div><span class="arrow" aria-hidden="true">→</span>
+                <div class="node">Results<small>Offline visualization</small></div>
+              </div>
+              <h4>Image processing and visualization</h4>
+              <p>Implemented camera capture, image preprocessing and resizing for model inference. Used mathematical coordinate transformations to map detection bounding boxes back onto the original image, and developed a zoomable image viewer with detection labels for seed counting and grain classification.</p>
+              <h4>Agricultural workflows and persistence</h4>
+              <p>Implemented thousand-kernel weight (TKW) and seeding rate calculators, crop type selection, and file and folder management. The Flutter codebase was subsequently reused and extended for Crop Yield – Canada.</p>
+            </div>
+          </details>
+          <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>MVVM</li><li>Core Data</li><li>Flutter</li><li>Dart</li><li>TensorFlow Lite</li><li>Image Processing</li></ul>
           <div class="card-links"><a href="https://apps.apple.com/us/app/grain-grading/id6453293800">View on the App Store →</a></div>
         </article>
 
-        <article class="card">
+        <article class="card" id="cyx">
           <h3>Crop Yield – Canada (CYX)</h3>
           <p class="role">Mobile App Developer · Super GeoAI Technology · AgTech</p>
           <p>Extended the existing Grain Grading Flutter codebase to develop a specialized crop yield assessment application for agricultural professionals.</p>
-          <p><strong>Machine learning integration.</strong> Integrated TensorFlow Lite for on-device wheat head detection, bounding-box visualization, and detection labels.</p>
-          <p><strong>Crop assessment.</strong> Implemented image aggregation, crop yield calculations, and editable assessment results.</p>
-          <p><strong>Application development.</strong> Developed field and site folder management, camera workflows, and file management.</p>
-          <ul class="tags"><li>Flutter</li><li>Dart</li><li>TensorFlow Lite</li><li>Image Processing</li></ul>
+          <p><strong>Crop assessment and machine learning.</strong> Integrated on-device wheat head detection, multi-image aggregation, yield calculations, and editable results with automatic recalculation.</p>
+          <p><strong>Data and image management.</strong> Developed persistent field and site records and optimized photo browsing with thumbnails, lazy loading, and third-party caching.</p>
+          <details class="case-details">
+            <summary>Technical case study</summary>
+            <div class="case-body">
+              <h4>Codebase reuse and extension</h4>
+              <p>Copied and extended the Grain Grading Flutter codebase, adapting its camera, on-device machine learning, detection visualization, and file management capabilities for crop yield assessments.</p>
+              <h4>Multi-image assessment and state consistency</h4>
+              <p>Maintained current and cumulative assessment results across multiple photographs. Implemented agricultural yield formulas and automatic yield recalculation after users manually adjusted assessment results.</p>
+              <div class="arch" aria-label="Conceptual multi-image assessment workflow">
+                <div class="node">Image detections<small>Current and total results</small></div><span class="arrow" aria-hidden="true">→</span>
+                <div class="node">Yield calculation<small>Domain formulas</small></div><span class="arrow" aria-hidden="true">↔</span>
+                <div class="node">Manual adjustment<small>Automatic recalculation</small></div>
+              </div>
+              <h4>Hierarchical data persistence</h4>
+              <p>Developed field and site folder management and maintained persistent relationships between fields, sites, photographs, and their associated detection results.</p>
+              <h4>Machine learning integration</h4>
+              <p>Integrated different TensorFlow Lite models and handled variations in detection output formats. Implemented wheat head detection, bounding-box visualization, and detection labels.</p>
+              <h4>Image management and performance optimization</h4>
+              <p>Used thumbnail-based previews, lazy loading, and a third-party image caching library to manage large collections of high-resolution agricultural photographs. Thumbnails supported browsing without displaying full-resolution images throughout the application, while on-demand loading and caching reduced redundant image-loading operations.</p>
+            </div>
+          </details>
+          <ul class="tags"><li>Flutter</li><li>Dart</li><li>TensorFlow Lite</li><li>Image Processing</li><li>Data Persistence</li></ul>
           <div class="card-links"><a href="https://apps.apple.com/ca/app/crop-yield-canada/id6670772394">View on the App Store →</a></div>
         </article>
 
-        <article class="card">
+        <article class="card" id="lld-map">
           <h3>LLD Map</h3>
           <p class="role">Mobile App Developer · Super GeoAI Technology · AgTech</p>
-          <p>Contributed to the development of a published iOS application that enables users to locate, visualize, and manage Canadian land parcels using Legal Land Description (LLD).</p>
-          <p><strong>Mapping and navigation.</strong> Developed the LLD search interface, map visualization, map style selection, and integration with Apple Maps and Google Maps.</p>
-          <p><strong>Location management.</strong> Implemented location history and personal notes, enabling users to revisit and manage previously searched land parcels.</p>
-          <p><strong>Camera and file management.</strong> Developed camera and photo capture functionality, along with KMZ file management.</p>
-          <ul class="tags"><li>iOS</li><li>Mapping</li><li>Geospatial Data</li><li>Camera</li><li>KMZ</li></ul>
+          <p>Developed native iOS and Android features for locating, visualizing, and managing Canadian land parcels using Legal Land Description (LLD).</p>
+          <p><strong>Mapping and navigation.</strong> Developed LLD search, Mapbox visualization, map style selection, and Apple Maps and Google Maps integration.</p>
+          <p><strong>Field records.</strong> Implemented location history, personal notes, camera capture, and KMZ file management.</p>
+          <details class="case-details">
+            <summary>Technical case study</summary>
+            <div class="case-body">
+              <h4>Native mobile development and architecture</h4>
+              <p>Developed application features using SwiftUI on iOS and Kotlin on Android, following MVVM architecture.</p>
+              <h4>Geospatial data and mapping</h4>
+              <p>Integrated Mapbox for map visualization and implemented the LLD search interface, map style selection, and integration with Apple Maps and Google Maps. Supported access to land parcel data stored locally and retrieval from the backend.</p>
+              <h4>KMZ file management</h4>
+              <p>Implemented KMZ file management as part of the application's geospatial workflows.</p>
+              <h4>Local field records</h4>
+              <p>Developed camera and photo capture functionality for keeping local photographic references to agricultural fields, including records of conditions before harvesting. Implemented locally stored location history and personal notes for revisiting land parcels.</p>
+            </div>
+          </details>
+          <ul class="tags"><li>SwiftUI</li><li>Kotlin</li><li>MVVM</li><li>Mapbox</li><li>Geospatial Data</li><li>KMZ</li></ul>
           <div class="card-links"><a href="https://apps.apple.com/ca/app/lld-map/id6751473591">View on the App Store →</a></div>
         </article>
 
-        <article class="card">
+        <article class="card" id="lidar">
           <h3>LiDAR Grain-Bin Scanner</h3>
           <p class="role">Mobile App Developer · Super GeoAI Technology · Android</p>
           <p>Developed Android application features for controlling LiDAR scans and interactively visualizing 3D point-cloud data of agricultural grain bins.</p>
-          <p><strong>3D graphics programming.</strong> Developed an OpenGL ES 2.0 point-cloud viewer with custom shaders, touch-based rotation, pinch-to-zoom, and live scan previews.</p>
-          <p><strong>LiDAR scanner control.</strong> Implemented application-side controls for operating the LiDAR scanner and initiating scans.</p>
-          <p><strong>Application development.</strong> Developed Jetpack Compose interfaces for organizing and managing scans by field and grain bin.</p>
+          <p><strong>Real-time graphics.</strong> Developed an OpenGL ES 2.0 viewer with custom shaders, mathematical 3D transformations, gesture controls, and point filtering to reduce rendering workload.</p>
+          <p><strong>Hardware integration.</strong> Implemented application-side scanner controls and tested scanning and visualization with physical LiDAR hardware.</p>
+          <details class="case-details">
+            <summary>Technical case study</summary>
+            <div class="case-body">
+              <h4>Point-cloud rendering and transformations</h4>
+              <p>Developed an OpenGL ES 2.0 renderer for XYZ point-cloud data, writing custom vertex and fragment shaders and implementing model, view, and projection transformations. Updated transformation parameters in response to user interaction for touch-based rotation and pinch-to-zoom.</p>
+              <h4>Real-time visualization and optimization</h4>
+              <p>Implemented progressive point-cloud visualization during active scanning. Reduced rendering workload by selectively dropping points and filtering distant points.</p>
+              <div class="arch" aria-label="Conceptual point-cloud visualization workflow">
+                <div class="node">XYZ data<small>Incoming scan points</small></div><span class="arrow" aria-hidden="true">→</span>
+                <div class="node">Point filtering<small>Reduce rendering workload</small></div><span class="arrow" aria-hidden="true">→</span>
+                <div class="node">OpenGL ES<small>Interactive live rendering</small></div>
+              </div>
+              <h4>Scanner controls and integration</h4>
+              <p>Implemented mobile application-side controls for operating the scanner and initiating scans. Collaborated with coworkers responsible for device communication and backend services, and tested the application with physical LiDAR hardware.</p>
+              <h4>Android application development</h4>
+              <p>Developed Kotlin and Jetpack Compose interfaces for controlling scans and organizing scan records by field and grain bin.</p>
+            </div>
+          </details>
           <ul class="tags"><li>Kotlin</li><li>OpenGL ES 2.0</li><li>Jetpack Compose</li><li>LiDAR</li><li>3D Visualization</li></ul>
         </article>
 
@@ -335,6 +400,9 @@
           <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>MVVM</li><li>REST APIs</li><li>Alamofire</li><li>Keychain</li><li>WKWebView</li><li>Network framework</li></ul>
         </article>
       </div>
+
+      <h4 style="margin-top:32px">Engineering practices at Super GeoAI</h4>
+      <p>Collaborated with backend and AI engineers, used GitHub pull requests for collaborative development, and tested mobile applications on physical devices.</p>
 
       <h4 style="margin-top:44px">Experience</h4>
       <ul class="timeline">
